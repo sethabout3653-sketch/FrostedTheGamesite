@@ -1,15 +1,90 @@
 <!DOCTYPE html>
-<html>
-    <script>
-      window.onload = function() {
-        console.log("Hello from Frosted!");
-        alert("Welcome to Frosted - Test Complete!");
-      };
-    </script>
+<html lang="en">
 <head>
-    <title>Test File</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Frosted - Free Unblocked Games</title>
+  <link id="favicon" rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2220%22 fill=%22%23ff9000%22/><text x=%2250%22 y=%2272%22 font-size=%2265%22 font-family=%22Arial,sans-serif%22 font-weight=%22bold%22 text-anchor=%22middle%22 fill=%22%23000%22>F</text></svg>" />
+  <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-    <h1>Hello from the test file!</h1>
+  <!-- Top Navigation Bar -->
+  <header class="navbar">
+    <div class="nav-left">
+      <a href="#" class="brand" id="homeBtn">
+        <span class="brand-main">Frosted</span><span class="brand-badge">hub</span>
+      </a>
+    </div>
+
+    <div class="nav-center">
+      <div class="search-box">
+        <input type="text" id="searchInput" placeholder="Search 100+ games..." autocomplete="off" />
+        <button id="searchBtn" aria-label="Search">🔍</button>
+      </div>
+    </div>
+
+    <div class="nav-right">
+      <button class="nav-btn" id="randomBtn" title="Play Random Game">🎲 Random</button>
+      <div class="cloak-dropdown">
+        <button class="nav-btn cloak-toggle" id="cloakMenuBtn">🕵️ Cloak Tab</button>
+        <div class="cloak-menu" id="cloakMenu">
+          <button data-title="Frosted - Free Unblocked Games" data-icon="default">Default (Frosted)</button>
+          <button data-title="Home - Classroom" data-icon="https://ssl.gstatic.com/classroom/favicon.png">Google Classroom</button>
+          <button data-title="My Drive - Google Drive" data-icon="https://ssl.gstatic.com/docs/doclist/images/drive_2022q3_32dp.png">Google Drive</button>
+          <button data-title="Google" data-icon="https://www.google.com/favicon.ico">Google Search</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Category Filter Strip -->
+  <nav class="category-bar" id="categoryBar">
+    <button class="cat-btn active" data-category="all">All Games</button>
+    <button class="cat-btn" data-category="action">Action</button>
+    <button class="cat-btn" data-category="arcade">Arcade</button>
+    <button class="cat-btn" data-category="driving">Driving</button>
+    <button class="cat-btn" data-category="puzzle">Puzzle</button>
+    <button class="cat-btn" data-category="sports">Sports</button>
+  </nav>
+
+  <!-- Main Content -->
+  <main class="container">
+    <div class="section-header">
+      <h2 id="gridTitle">Hot Games Right Now</h2>
+      <span class="game-count" id="gameCount">0 Games</span>
+    </div>
+
+    <div class="game-grid" id="gameGrid">
+      <!-- Game cards injected by script.js -->
+    </div>
+  </main>
+
+  <!-- Fullscreen Game Modal Player -->
+  <div class="player-overlay" id="playerOverlay">
+    <div class="player-header">
+      <div class="player-title-group">
+        <span class="brand-badge small">FROSTED</span>
+        <h3 id="playerTitle">Game Title</h3>
+      </div>
+      <div class="player-controls">
+        <button class="control-btn" id="reloadBtn" title="Reload Game">↻ Reload</button>
+        <button class="control-btn" id="fullscreenBtn" title="Fullscreen">⛶ Fullscreen</button>
+        <button class="control-btn close-btn" id="closePlayerBtn" title="Close">✕ Close</button>
+      </div>
+    </div>
+    <div class="player-frame-wrapper">
+      <iframe id="gameFrame" src="" allowfullscreen sandbox="allow-scripts allow-same-origin allow-pointer-lock allow-forms"></iframe>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-logo">
+      <span class="brand-main">Frosted</span><span class="brand-badge">hub</span>
+    </div>
+    <p>All games are property of their respective owners. Built for fast browser play.</p>
+  </footer>
+
+  <script src="script.js"></script>
 </body>
 </html>
