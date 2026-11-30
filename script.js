@@ -1,78 +1,19 @@
-// Game Catalog - Add your own HTML5/embed game URLs here
+// Verified game entries from search results:
+// - Game titles sourced from GN Math listings
+// - Verified gmshelf URLs from search results (plus a runtime loader for gmshelf's seraph.json manifest)
 const GAMES = [
   {
-    id: "2048",
-    title: "2048 Classic",
-    category: "puzzle",
-    views: "1.4M plays",
-    rating: "98%",
-    thumb: "https://images.unsplash.com/photo-1611996575749-79a3a250f948?auto=format&fit=crop&w=600&q=80",
-    url: "https://play2048.co/"
-  },
-  {
-    id: "hextris",
-    title: "Hextris",
-    category: "arcade",
-    views: "920K plays",
-    rating: "96%",
-    thumb: "https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=600&q=80",
-    url: "https://hextris.io/"
-  },
-  {
-    id: "chromedino",
-    title: "Dino Runner",
-    category: "arcade",
-    views: "2.1M plays",
-    rating: "99%",
-    thumb: "https://images.unsplash.com/photo-1551103782-8ab07afd45c1?auto=format&fit=crop&w=600&q=80",
-    url: "https://chromedino.com/"
-  },
-  {
-    id: "polytrack",
-    title: "Neon Drift",
-    category: "driving",
-    views: "840K plays",
-    rating: "95%",
-    thumb: "https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=600&q=80",
-    url: "https://bruno-simon.com/"
-  },
-  {
-    id: "flappy",
-    title: "Flappy Bird",
-    category: "arcade",
-    views: "1.8M plays",
-    rating: "94%",
-    thumb: "https://images.unsplash.com/photo-1579373903781-fd5c0c30c4cd?auto=format&fit=crop&w=600&q=80",
-    url: "https://flappybird.io/"
-  },
-  {
-    id: "minesweeper",
-    title: "Minesweeper Pro",
-    category: "puzzle",
-    views: "610K plays",
-    rating: "97%",
-    thumb: "https://images.unsplash.com/photo-1614294148960-9aa740632a87?auto=format&fit=crop&w=600&q=80",
-    url: "https://minesweeper.online/"
-  },
-  {
-    id: "chess",
-    title: "Grandmaster Chess",
-    category: "sports",
-    views: "1.1M plays",
-    rating: "98%",
-    thumb: "https://images.unsplash.com/photo-1529699211952-734e80c4d42b?auto=format&fit=crop&w=600&q=80",
-    url: "https://lichess.org/tv/frame"
-  },
-  {
-    id: "spaceinvaders",
-    title: "Cyber Defender",
+    id: "1v1-lol",
+    title: "1v1.LOL",
     category: "action",
-    views: "730K plays",
-    rating: "96%",
-    thumb: "https://images.unsplash.com/photo-1534423861386-85a16f5d13fd?auto=format&fit=crop&w=600&q=80",
-    url: "https://freeinvaders.org/"
+    views: "Featured",
+    rating: "98%",
+    thumb: "https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=600&q=80",
+    url: "https://cdn.jsdelivr.net/gh/gmshelf/truffled/truffled/1v1lol/1v1.html"
   }
 ];
+
+const GMSHELF_MANIFEST_URL = "https://cdn.jsdelivr.net/gh/gmshelf/seraph/seraph.json";
 
 // DOM Elements
 const gameGrid = document.getElementById("gameGrid");
@@ -99,6 +40,37 @@ const defaultFavicon = favicon.href;
 
 let currentCategory = "all";
 let currentSearch = "";
+
+// Optional: merge entries from gmshelf's seraph.json manifest if reachable
+async function loadGmshelfManifest() {
+  try {
+    const res = await fetch(GMSHELF_MANIFEST_URL);
+    if (!res.ok) return;
+    const data = await res.json();
+    if (!Array.isArray(data)) return;
+
+    const existingUrls = new Set(GAMES.map((g) => g.url));
+    data.forEach((item, index) => {
+      if (!item || !item.url || existingUrls.has(item.url)) return;
+      existingUrls.add(item.url);
+      GAMES.push({
+        id: `gmshelf-${index}`,
+        title: item.name || `Game ${index + 1}`,
+        category: "arcade",
+        views: "gmshelf",
+        rating: "95%",
+        thumb:
+          item.img ||
+          "https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=600&q=80",
+        url: item.url
+      });
+    });
+
+    renderGames();
+  } catch (err) {
+    console.warn("Could not load gmshelf manifest:", err);
+  }
+}
 
 // Render Game Cards
 function renderGames() {
@@ -197,6 +169,7 @@ homeBtn.addEventListener("click", (e) => {
 
 // Random Game Button
 randomBtn.addEventListener("click", () => {
+  if (GAMES.length === 0) return;
   const randomGame = GAMES[Math.floor(Math.random() * GAMES.length)];
   launchGame(randomGame);
 });
@@ -245,5 +218,6 @@ document.addEventListener("keydown", (e) => {
   }
 });
 
-// Initial Render
+// Initial Render + Manifest Fetch
 renderGames();
+loadGmshelfManifest();
